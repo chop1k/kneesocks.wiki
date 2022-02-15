@@ -21,7 +21,7 @@ Examples of prepared configuration located in examples/kneesocks directory. It a
 
 Also, we recommend to specify every value, because if you not specify it it will set default golang value for appropriate type of the parameter. For example, to `uint` type default value will be `0`, for `string` default value will be `""`, for pointer types default value will be `nil`.
 
-**NOTE** Default value may not satisfy validation rules, and then server may not start or (in rare cases) even panic at runtime.
+**NOTE**: Default value may not satisfy validation rules, and then server may not start or (in rare cases) even panic at runtime.
 
 ### `Tcp.Bind.Address: string`
 
@@ -136,7 +136,88 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 }
 ```
 
-``
+`Tcp.Deadline.Exchange: uint`
+
+Specify time in seconds which server will wait for server to exchange host and client connections. Used in `bind` command.
+
+```json
+{
+    "Tcp":{
+        "Deadline": {
+            "Welcome": 20,
+            "Exchange": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for first chunk.
+
+```json
+{
+    "Tcp":{
+        "Deadline": {
+            "Welcome": -1,
+            "Exchange": -1
+        }
+    }
+}
+```
+
+`Udp.Bind.Address: string`
+
+Specify udp address to which server will bind. Must be ipv4, ipv6 or hostname like `localhost`.
+
+To listen only for ipv4 specify "127.0.0.1" like below.
+
+```json
+{
+    "Tcp":{
+        "Bind":{
+            "Address": "127.0.0.1"
+        }
+    }
+}
+```
+
+To listen only for ipv6 specify ipv6 address line below.
+
+```json
+{
+    "Udp":{
+        "Bind":{
+            "Address": "[::1]"
+        }
+    }
+}
+```
+
+To listen for both ipv4 and ipv6 specify empty string like below.
+
+```json
+{
+    "Udp":{
+        "Bind":{
+            "Address": ""
+        }
+    }
+}
+```
+
+### `Udp.Bind.Port: uint16`
+
+Specify port to which server will bind. According to [wiki](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) default port for socks servers is `1080`, so we recommend using this number.
+
+```json
+{
+    "Udp":{
+        "Bind":{
+            "Address": "",
+            "Port": 1080
+        }
+    }
+}
+```
 
 ## Test server configuration reference
 
