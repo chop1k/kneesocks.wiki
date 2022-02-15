@@ -136,7 +136,7 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 }
 ```
 
-### `Tcp.Deadline.Exchange: uint`
+### `Tcp.Deadline.Exchange: int`
 
 Specify time in seconds which server will wait for server to exchange host and client connections. Used in `bind` command.
 
@@ -228,6 +228,20 @@ Specify maximum length of udp packet. We recommend using `65535` like below.
     "Udp": {
         "Buffer": {
             "PacketSize": 65535
+        }
+    }
+}
+```
+
+### `Udp.Deadline.Read: int`
+
+Specify time in seconds which server will wait for response by the host. When timeout exceeded server closes udp socket and ignores all packets from the host, until client send packet to the host again.
+
+```json
+{
+    "Udp": {
+        "Deadline": {
+            "Read": 30
         }
     }
 }
