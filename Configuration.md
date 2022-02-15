@@ -19,7 +19,7 @@ Config file root consist of:
 
 Examples of prepared configuration located in examples/kneesocks directory. It also contains docker-compose files and other data.
 
-### Tcp.Bind.Address: string
+### `Tcp.Bind.Address: string`
 
 Specify tcp address to which tcp server will bind.
 
@@ -69,6 +69,43 @@ Specify port to which server will bind. According to [wiki](https://en.wikipedia
         "Bind":{
             "Address": "",
             "Port": 1080
+        }
+    }
+}
+```
+
+### `Tcp.Buffer.ClientSize: uint`
+
+Specify length of buffer, which will be used in reading data from client. Default value is `512`, we don't recommend use value less than 256, because low values will decrease server performance. Just like a too big values.
+
+```json
+{
+    "Tcp":{
+        "Bind":{
+            "Address": "",
+            "Port": 1080
+        },
+        "Buffer": {
+            "ClientSize": 512
+        }
+    }
+}
+```
+
+### `Tcp.Buffer.HostSize: uint`
+
+Specify length of buffer, which will be used in reading data from host. Default value is `512`, we don't recommend use value less than 256, because low values will decrease server performance. Just like a too big values.
+
+```json
+{
+    "Tcp":{
+        "Bind":{
+            "Address": "",
+            "Port": 1080
+        },
+        "Buffer": {
+            "ClientSize": 512,
+            "HostSize": 512
         }
     }
 }
