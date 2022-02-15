@@ -390,15 +390,15 @@ The same as `SocksV4.AllowConnect`.
 
 The same as `SocksV4.AllowBind`.
 
-### `SocksV4a.Deadline.Response: bool`
+### `SocksV4a.Deadline.Response: int`
 
 The same as `SocksV4.Deadline.Response`.
 
-### `SocksV4a.Deadline.Connect: bool`
+### `SocksV4a.Deadline.Connect: int`
 
 The same as `SocksV4.Deadline.Connect`.
 
-### `SocksV4a.Deadline.Bind: bool`
+### `SocksV4a.Deadline.Bind: int`
 
 The same as `SocksV4.Deadline.Bind`.
 
