@@ -31,8 +31,8 @@ To listen only for ipv4 tcp connections specify "127.0.0.1" like below.
 
 ```json
 {
-    "Tcp":{
-        "Bind":{
+    "Tcp": {
+        "Bind": {
             "Address": "127.0.0.1"
         }
     }
@@ -43,8 +43,8 @@ To listen only for ipv6 tcp connections specify local ipv6 address line below.
 
 ```json
 {
-    "Tcp":{
-        "Bind":{
+    "Tcp": {
+        "Bind": {
             "Address": "[::1]"
         }
     }
@@ -55,8 +55,8 @@ To listen for both ipv4 and ipv6 tcp connections specify empty string like below
 
 ```json
 {
-    "Tcp":{
-        "Bind":{
+    "Tcp": {
+        "Bind": {
             "Address": ""
         }
     }
@@ -69,8 +69,8 @@ Specify port to which server will bind. According to [wiki](https://en.wikipedia
 
 ```json
 {
-    "Tcp":{
-        "Bind":{
+    "Tcp": {
+        "Bind": {
             "Address": "",
             "Port": 1080
         }
@@ -84,7 +84,7 @@ Specify length of buffer, which will be used in reading data from client. Defaul
 
 ```json
 {
-    "Tcp":{
+    "Tcp": {
         "Buffer": {
             "ClientSize": 512
         }
@@ -98,7 +98,7 @@ Specify length of buffer, which will be used in reading data from host. Default 
 
 ```json
 {
-    "Tcp":{
+    "Tcp": {
         "Buffer": {
             "ClientSize": 512,
             "HostSize": 512
@@ -116,7 +116,7 @@ This option critical for slow connections, the lower the value, the harder it wi
 
 ```json
 {
-    "Tcp":{
+    "Tcp": {
         "Deadline": {
             "Welcome": 20
         }
@@ -128,7 +128,7 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 
 ```json
 {
-    "Tcp":{
+    "Tcp": {
         "Deadline": {
             "Welcome": -1
         }
@@ -136,13 +136,13 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 }
 ```
 
-`Tcp.Deadline.Exchange: uint`
+### `Tcp.Deadline.Exchange: uint`
 
 Specify time in seconds which server will wait for server to exchange host and client connections. Used in `bind` command.
 
 ```json
 {
-    "Tcp":{
+    "Tcp": {
         "Deadline": {
             "Welcome": 20,
             "Exchange": 30
@@ -155,7 +155,7 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 
 ```json
 {
-    "Tcp":{
+    "Tcp": {
         "Deadline": {
             "Welcome": -1,
             "Exchange": -1
@@ -164,7 +164,7 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 }
 ```
 
-`Udp.Bind.Address: string`
+### `Udp.Bind.Address: string`
 
 Specify udp address to which server will bind. Must be ipv4, ipv6 or hostname like `localhost`.
 
@@ -172,8 +172,8 @@ To listen only for ipv4 specify "127.0.0.1" like below.
 
 ```json
 {
-    "Tcp":{
-        "Bind":{
+    "Tcp": {
+        "Bind": {
             "Address": "127.0.0.1"
         }
     }
@@ -184,8 +184,8 @@ To listen only for ipv6 specify ipv6 address line below.
 
 ```json
 {
-    "Udp":{
-        "Bind":{
+    "Udp": {
+        "Bind": {
             "Address": "[::1]"
         }
     }
@@ -196,8 +196,8 @@ To listen for both ipv4 and ipv6 specify empty string like below.
 
 ```json
 {
-    "Udp":{
-        "Bind":{
+    "Udp": {
+        "Bind": {
             "Address": ""
         }
     }
@@ -210,10 +210,24 @@ Specify port to which server will bind. According to [wiki](https://en.wikipedia
 
 ```json
 {
-    "Udp":{
-        "Bind":{
+    "Udp": {
+        "Bind": {
             "Address": "",
             "Port": 1080
+        }
+    }
+}
+```
+
+### `Udp.Buffer.PacketSize: uint`
+
+Specify maximum length of udp packet. We recommend using `65535` like below.
+
+```json
+{
+    "Udp": {
+        "Buffer": {
+            "PacketSize": 65535
         }
     }
 }
