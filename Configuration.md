@@ -292,8 +292,12 @@ Specify time in second which server will wait for response to be delivered to cl
 
 ```json
 {
-    "Deadline": {
-        "Response": 30
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Deadline": {
+            "Response": 30
+        }
     }
 }
 ```
@@ -302,8 +306,12 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 
 ```json
 {
-    "Deadline": {
-        "Response": -1
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Deadline": {
+            "Response": -1
+        }
     }
 }
 ```
@@ -314,9 +322,13 @@ Specify time in seconds which server will wait for host to accept the connection
 
 ```json
 {
-    "Deadline": {
-        "Response": 30,
-        "Connect": 30
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Deadline": {
+            "Response": 30,
+            "Connect": 30
+        }
     }
 }
 ```
@@ -325,12 +337,70 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 
 ```json
 {
-    "Deadline": {
-        "Response": 30,
-        "Connect": -1
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Deadline": {
+            "Response": 30,
+            "Connect": -1
+        }
     }
 }
 ```
+
+### `SocksV4.Deadline.Bind: int`
+
+Specify time in seconds which server will wait for host to make connection to the server. When timeout exceeds server closes association and respond with failure status.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Deadline": {
+            "Response": 30,
+            "Connect": 30,
+            "Bind": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for bind.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Deadline": {
+            "Response": 30,
+            "Connect": 30,
+            "Bind": -1
+        }
+    }
+}
+```
+
+### `SocksV4a.AllowConnect: bool`
+
+The same as `SocksV4.AllowConnect`.
+
+### `SocksV4a.AllowBind: bool`
+
+The same as `SocksV4.AllowBind`.
+
+### `SocksV4a.Deadline.Response: bool`
+
+The same as `SocksV4.Deadline.Response`.
+
+### `SocksV4a.Deadline.Connect: bool`
+
+The same as `SocksV4.Deadline.Connect`.
+
+### `SocksV4a.Deadline.Bind: bool`
+
+The same as `SocksV4.Deadline.Bind`.
 
 ## Test server configuration reference
 
