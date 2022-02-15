@@ -17,7 +17,7 @@ Config file root consist of:
 * `SocksV5` - Socks version 5 configuration, here you specify configuration specific for socks v5.
 * `Log` - Logging configuration, here you specify what to log, where to log, how to log, etc.
 
-Examples of prepared configuration located in examples/kneesocks directory. It also contains docker-compose files and other data.
+Examples of prepared configuration located in `examples/kneesocks` directory. It also contains `docker-compose` files and other data.
 
 Also, we recommend to specify every value, because if you not specify it it will set default golang value for appropriate type of the parameter. For example, to `uint` type default value will be `0`, for `string` default value will be `""`, for pointer types default value will be `nil`.
 
