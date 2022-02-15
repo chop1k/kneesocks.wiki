@@ -1,21 +1,21 @@
 ## Location
 
-All configuration for kneesocks located in /etc/kneesocks directory. It can contain 3 files:
+All configuration for kneesocks located in `/etc/kneesocks` directory. It can contain `3` files:
 
-* config.json - config of socks server.
-* test-server-config.json - config for test server, which used in testing.
-* e2e.json - configuration for e2e tests.
+* `config.json` - config of socks server.
+* `test-server-config.json` - config for test server, which used in testing.
+* `e2e.json` - configuration for e2e tests.
 
 ## Socks server configuration reference
 
 Config file root consist of:
 
-* Tcp - Tcp configuration, here you specify bind address of tcp server, port, deadlines, etc.
-* Udp - Udp configuration, here you specify bind address of udp server, port, deadlines, etc.
-* SocksV4 - Socks version 4 configuration, here you specify configuration specific for socks v4.
-* SocksV4a - Socks version 4a configuration, here you specify configuration specific for socks v4a.
-* SocksV5 - Socks version 5 configuration, here you specify configuration specific for socks v5.
-* Log - Logging configuration, here you specify what to log, where to log, how to log, etc.
+* `Tcp` - Tcp configuration, here you specify bind address of tcp server, port, deadlines, etc.
+* `Udp` - Udp configuration, here you specify bind address of udp server, port, deadlines, etc.
+* `SocksV4` - Socks version 4 configuration, here you specify configuration specific for socks v4.
+* `SocksV4a` - Socks version 4a configuration, here you specify configuration specific for socks v4a.
+* `SocksV5` - Socks version 5 configuration, here you specify configuration specific for socks v5.
+* `Log` - Logging configuration, here you specify what to log, where to log, how to log, etc.
 
 Examples of prepared configuration located in examples/kneesocks directory. It also contains docker-compose files and other data.
 
@@ -243,6 +243,91 @@ Specify time in seconds which server will wait for response by the host. When ti
         "Deadline": {
             "Read": 30
         }
+    }
+}
+```
+
+### `SocksV4.AllowConnect: bool`
+
+Allow `connect` command of the socks protocol. In `connect` command server should relay tcp connection from client to host.
+
+`false` will prohibit the command and server will respond with failure status and close connection.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": false
+    }
+}
+```
+
+`true` for allow the command.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true
+    }
+}
+```
+
+### `SocksV4.AllowBind: bool`
+
+Same as `AllowConnect` but for `bind` command of socks v4 protocol.
+
+We strongly recommend set this option to `false` because implementation have absolutely random behavior, and not ready to production yet.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false
+    }
+}
+```
+
+### `SocksV4.Deadline.Response: int`
+
+Specify time in second which server will wait for response to be delivered to client. When timeout exceeds server will close connection without notifying the client. This deadline sets for *any* response regardless of status.
+
+```json
+{
+    "Deadline": {
+        "Response": 30
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for response.
+
+```json
+{
+    "Deadline": {
+        "Response": -1
+    }
+}
+```
+
+### `SocksV4.Deadline.Connect: int`
+
+Specify time in seconds which server will wait for host to accept the connection. When timeout exceeds server will respond with failure status and close connection.
+
+```json
+{
+    "Deadline": {
+        "Response": 30,
+        "Connect": 30
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for connect.
+
+```json
+{
+    "Deadline": {
+        "Response": 30,
+        "Connect": -1
     }
 }
 ```
