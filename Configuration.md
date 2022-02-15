@@ -19,9 +19,13 @@ Config file root consist of:
 
 Examples of prepared configuration located in examples/kneesocks directory. It also contains docker-compose files and other data.
 
+Also, we recommend to specify every value, because if you not specify it it will set default golang value for appropriate type of the parameter. For example, to `uint` type default value will be `0`, for `string` default value will be `""`, for pointer types default value will be `nil`.
+
+Default value may not validation rules, and then server may not start or (in rare cases) even panics at runtime.
+
 ### `Tcp.Bind.Address: string`
 
-Specify tcp address to which tcp server will bind.
+Specify tcp address to which tcp server will bind. Must be ipv4, ipv6 or hostname like `localhost`.
 
 To listen only for ipv4 tcp connections specify "127.0.0.1" like below.
 
@@ -81,10 +85,6 @@ Specify length of buffer, which will be used in reading data from client. Defaul
 ```json
 {
     "Tcp":{
-        "Bind":{
-            "Address": "",
-            "Port": 1080
-        },
         "Buffer": {
             "ClientSize": 512
         }
@@ -99,10 +99,6 @@ Specify length of buffer, which will be used in reading data from host. Default 
 ```json
 {
     "Tcp":{
-        "Bind":{
-            "Address": "",
-            "Port": 1080
-        },
         "Buffer": {
             "ClientSize": 512,
             "HostSize": 512
@@ -110,6 +106,37 @@ Specify length of buffer, which will be used in reading data from host. Default 
     }
 }
 ```
+
+### `Tcp.Deadline.Welcome: int`
+
+Specify time in seconds which server will wait for first chunk of socks protocol.
+
+This option critical for slow connections, the lower the value, the harder it will be to use socks server for slow connections. When timeout exceeded it will close connection to client without notifying him about it. We recommend use value between 10 and 60.
+
+
+```json
+{
+    "Tcp":{
+        "Deadline": {
+            "Welcome": 20
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for first chunk.
+
+```json
+{
+    "Tcp":{
+        "Deadline": {
+            "Welcome": -1
+        }
+    }
+}
+```
+
+``
 
 ## Test server configuration reference
 
