@@ -20,8 +20,12 @@ Config file root consist of:
 Examples of prepared configuration located in examples/kneesocks directory. It also contains docker-compose files and other data.
 
 Also, we recommend to specify every value, because if you not specify it it will set default golang value for appropriate type of the parameter. For example, to `uint` type default value will be `0`, for `string` default value will be `""`, for pointer types default value will be `nil`.
+---
+**NOTE**
 
-Default value may not validation rules, and then server may not start or (in rare cases) even panics at runtime.
+Default value may not satisfy validation rules, and then server may not start or (in rare cases) even panic at runtime.
+
+---
 
 ### `Tcp.Bind.Address: string`
 
