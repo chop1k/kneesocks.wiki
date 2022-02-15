@@ -59,9 +59,9 @@ To listen for both ipv4 and ipv6 tcp connections specify empty string like below
 }
 ```
 
-### Tcp.Bind.Port: uint16
+### `Tcp.Bind.Port: uint16`
 
-Specify port to which server will bind. According to [wiki](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) default port for socks servers is `1080`, so i recommend use this number.
+Specify port to which server will bind. According to [wiki](https://en.wikipedia.org/wiki/List_of_TCP_and_UDP_port_numbers) default port for socks servers is `1080`, so we recommend using this number.
 
 ```json
 {
