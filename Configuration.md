@@ -1018,7 +1018,7 @@ The same as `SocksV4.Restrictions.Blacklist` but for specific user.
 
 ### `SocksV5.Users.*.Restrictions.Rate.MaxSimultaneousConnections: int`
 
-The same as `SocksV4.Restrictions.Rate.MaxSumultaneousConnections` but for specific user.
+The same as `SocksV4.Restrictions.Rate.MaxSimultaneousConnections` but for specific user.
 
 ```json
 {
@@ -1027,7 +1027,7 @@ The same as `SocksV4.Restrictions.Rate.MaxSumultaneousConnections` but for speci
             "username": {
                 "Restrictions": {
                     "Rate": {
-                        "MaxSumultaneousConnections": -1
+                        "MaxSimultaneousConnections": -1
                     }
                 }
             }
@@ -1048,7 +1048,7 @@ The same as `SocksV4.Restrictions.Rate.HostReadBuffersPerSecond` but for specifi
             "username": {
                 "Restrictions": {
                     "Rate": {
-                        "MaxSumultaneousConnections": -1,
+                        "MaxSimultaneousConnections": -1,
                         "HostReadBuffersPerSecond": -1
                     }
                 }
@@ -1069,7 +1069,7 @@ The same as `SocksV4.Restrictions.Rate.HostWriteBuffersPerSecond` but for specif
             "username": {
                 "Restrictions": {
                     "Rate": {
-                        "MaxSumultaneousConnections": -1,
+                        "MaxSimultaneousConnections": -1,
                         "HostReadBuffersPerSecond": -1,
                         "HostWriteBuffersPerSecond": -1
                     }
@@ -1091,7 +1091,7 @@ The same as `SocksV4.Restrictions.Rate.ClientReadBuffersPerSecond` but for speci
             "username": {
                 "Restrictions": {
                     "Rate": {
-                        "MaxSumultaneousConnections": -1,
+                        "MaxSimultaneousConnections": -1,
                         "HostReadBuffersPerSecond": -1,
                         "HostWriteBuffersPerSecond": -1,
                         "ClientReadBuffersPerSecond": -1
@@ -1114,7 +1114,7 @@ The same as `SocksV4.Restrictions.Rate.ClientWriteBuffersPerSecond` but for spec
             "username": {
                 "Restrictions": {
                     "Rate": {
-                        "MaxSumultaneousConnections": -1,
+                        "MaxSimultaneousConnections": -1,
                         "HostReadBuffersPerSecond": -1,
                         "HostWriteBuffersPerSecond": -1,
                         "ClientReadBuffersPerSecond": -1,
