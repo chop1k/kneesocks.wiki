@@ -592,6 +592,90 @@ The same as `SocksV4.Restrictions.Rate.ClientReadBuffersPerSecond` but for socks
 
 The same as `SocksV4.Restrictions.Rate.ClientWriteBuffersPerSecond` but for socks v4a.
 
+### `SocksV5`
+
+If you want to turn off socks version 5 just specify `null` and server will not handle socks v5 connections.
+
+```json
+{
+    "SocksV5": null
+}
+```
+
+### `SocksV5.AllowConnect: bool`
+
+The same as `SocksV4.AllowConnect` but for socks v5.
+
+### `SocksV5.AllowBind: bool`
+
+The same as `SocksV4.AllowBind` but for socks v5.
+
+### `SocksV5.AllowUdpAssociation: bool`
+
+Allow `udp associate` command of socks v5 protocol.
+
+If you sure that you will not use udp we recommend to turn off this command.
+
+```json
+{
+    "SocksV5": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "AllowUdpAssociation": false
+    }
+}
+```
+
+### `SocksV5.AllowIPv4: bool`
+
+Allow ipv4 address type. If `false` any request to any ipv4 address will be blocked.
+
+```json
+{
+    "SocksV5": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "AllowUdpAssociation": false,
+        "AllowIPv4": true
+    }
+}
+```
+
+### `SocksV5.AllowDomain: bool`
+
+Allow domain address type. If `false` any request to any domain address will be blocked.
+
+**NOTE**: Many browsers like chromium uses domain address type, so if you want to use socks v5 via browser we recommend to allow this address type.
+
+```json
+{
+    "SocksV5": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "AllowUdpAssociation": false,
+        "AllowIPv4": true,
+        "AllowDomain": true
+    }
+}
+```
+
+### `SocksV5.AllowIPv6: bool`
+
+Allow ipv6 address type. If `false` any request to any ipv6 address type will be blocked.
+
+```json
+{
+    "SocksV5": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "AllowUdpAssociation": false,
+        "AllowIPv4": true,
+        "AllowDomain": true,
+        "AllowIPv6": true
+    }
+}
+```
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
