@@ -382,6 +382,55 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 }
 ```
 
+### `SocksV4.Restrictions.Whitelist: []string`
+
+Specify list of regex patterns for addresses which will not be blocked. Any address that not matches the pattern will be blocked. Empty array will turn off the whitelist and it will not be checked.
+
+**NOTE**: Whitelist check goes before blacklist.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Restrictions": {
+            "Whitelist": [
+                ".*.github.com:*"
+            ],
+            "Blacklist": []
+        }
+    }
+}
+```
+
+### `SocksV4.Restrictions.Blacklist: []string`
+
+Specify list of regex patterns for addresses which will be blocked. Each request with address that matches the pattern will be blocked.
+
+You can block any request to any address and any port, using power of regexes.
+
+**NOTE**: You should use golang regexes because golang regex std library use specific dialect, so other dialect may not be suitable.
+
+**NOTE**: If you specify invalid regex pattern, it will be skipped without any notification in logs or console, so be careful.
+
+**NOTE**: Blacklist check goes after whitelist.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Restrictions": {
+            "Whitelist": [],
+            "Blacklist": [
+                "127.0.0.1:*"
+            ]
+        }
+    }
+}
+```
+
+
 ### `SocksV4a.AllowConnect: bool`
 
 The same as `SocksV4.AllowConnect`.
