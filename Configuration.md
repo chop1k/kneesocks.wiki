@@ -676,6 +676,31 @@ Allow ipv6 address type. If `false` any request to any ipv6 address type will be
 }
 ```
 
+### `SocksV5.AuthenticationMethodsAllowed: []string`
+
+List of authentication methods allowed.
+
+Supported methods:
+- `no-authentication` - any user that authenticates using this method will be considered as `anonymous` user.
+- `name/password` - name and password authentication.
+
+**NOTE**: Order in which authentication methods specified reflects priority of authentication method.
+
+So, if you specify `no-authentication` method first, server will check for `no-authentication` method first, and then it will check other methods if specified.
+
+**NOTE**: There must be at least one method, if no methods specified it will lead to unexpected behavior.
+
+```json
+{
+    "SocksV5": {
+        "AuthenticationMethodsAllowed": [
+            "no-authentication",
+            "name/password"
+        ]
+    }
+}
+```
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
