@@ -6,6 +6,8 @@ All configuration for kneesocks located in `/etc/kneesocks` directory. It can co
 * `test-server-config.json` - config for test server, which used in testing.
 * `e2e.json` - configuration for e2e tests.
 
+**NOTE**: You can override default config location by setting `config_path` environment variable.
+
 ## Socks server configuration reference
 
 Config file root consist of:
