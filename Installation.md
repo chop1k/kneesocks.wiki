@@ -37,13 +37,13 @@ mkdir -p /srv/kneesocks/config && cd /srv/kneesocks
 Then you need to paste your config file to the config directory. For example we will use our `all_enabled_no_restrictions.json` file.
 
 ```sh
-curl https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/config/config.json >> config/config.json
+curl -o config/config.json https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/config/config.json
 ```
 
 Now, all preparation are done and we can start our container.
 
 ```sh
-docker run -p 1080:1080 -v ./config:/etc/kneesocks/config.json
+docker run -p 1080:1080 -v /srv/kneesocks/config:/etc/kneesocks chop1k/kneesocks
 ```
 
 Voila! It should write logs to the console like below.
@@ -68,13 +68,13 @@ mkdir -p /srv/kneesocks/config && cd /srv/kneesocks
 Now we need to download docker-compose file.
 
 ```sh
-curl https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/docker-compose.yml >> docker-compose.yml
+curl -o docker-compose.yml https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/docker-compose.yml
 ```
 
 Next we need to download our config file.
 
 ```sh
-curl https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/config/config.json >> config/config.json
+curl -o config/config.json https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/config/config.json
 ```
 
 Now we need to start our docker container using docker compose.
@@ -97,7 +97,7 @@ For some reasons, docker may not satisfy your needs, then you can build executab
 First you need to choose directory where you will clone the sources. Suppose that it will be `/tmp`.
 
 ```sh
-git clone https://github.com/chop1k/kneesocks && cd kneesocks
+cd /tmp && git clone https://github.com/chop1k/kneesocks && cd kneesocks
 ```
 
 Then you need to build executable from sources, golang will automatically download all dependencies.
