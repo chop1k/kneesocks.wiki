@@ -701,6 +701,230 @@ So, if you specify `no-authentication` method first, server will check for `no-a
 }
 ```
 
+### `SocksV5.Deadline.Selection: int`
+
+Specify time in seconds which server will wait for selection chunk to be delivered. When timeout exceeds server will close connection without notifying the client.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for selection chunk.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": -1
+        }
+    }
+}
+```
+
+### `SocksV5.Deadline.Password: int`
+
+Specify time in seconds which server will wait for password chunk, if `name/password` method was chosen. When timeout exceeds server will close connection without notifying the client.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for password chunk.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": -1
+        }
+    }
+}
+```
+
+### `SocksV5.Deadline.PasswordResponse: int`
+
+Specify time in seconds which server will wait for password response chunk to be delivered, if `name/password` method was chosen. When timeout exceeds server will close connection without notifying the client.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for password response chunk.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": -1
+        }
+    }
+}
+```
+
+### `SocksV5.Deadline.Request: int`
+
+Specify time in seconds which server will wait for request chunk. When timeout exceeds server will close connection without notifying the client.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for request chunk.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": -1
+        }
+    }
+}
+```
+
+### `SocksV5.Deadline.Response: int`
+
+Specify time in seconds which server will wait for response chunk to be delivered. When timeout exceeds server will close connection without notifying the client. This deadline sets for *any* response regardless of status.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": 30,
+            "Response": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for response chunk.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": 30,
+            "Response": -1
+        }
+    }
+}
+```
+
+### `SocksV5.Deadline.Connect: int`
+
+Specify time in seconds which server will wait for host to accept the connection. When timeout exceeds server will respond with `TTL Expired` status and close connection.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": 30,
+            "Response": 30,
+            "Connect": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for connect.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": 30,
+            "Response": 30,
+            "Connect": -1
+        }
+    }
+}
+```
+
+### `SocksV5.Deadline.Bind: int`
+
+Specify time in seconds which server will wait for host to make connection to the server. When timeout exceeds server closes association and respond with failure status.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": 30,
+            "Response": 30,
+            "Connect": 30,
+            "Bind": 30
+        }
+    }
+}
+```
+
+Specify `-1` for no deadline. If value < 0 server will not set any deadline for bind.
+
+```json
+{
+    "SocksV5": {
+        "Deadline": {
+            "Selection": 30,
+            "Password": 30,
+            "PasswordResponse": 30,
+            "Request": 30,
+            "Response": 30,
+            "Connect": 30,
+            "Bind": -1
+        }
+    }
+}
+```
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
