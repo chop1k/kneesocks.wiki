@@ -407,7 +407,7 @@ Specify list of regex patterns for addresses which will not be blocked. Any addr
 
 Specify list of regex patterns for addresses which will be blocked. Each request with address that matches the pattern will be blocked.
 
-You can block any request to any address and any port, using power of regexes.
+You can block any request to any address and any port using power of regexes.
 
 **NOTE**: You should use golang regexes because golang regex std library use specific dialect, so other dialect may not be suitable.
 
@@ -430,6 +430,85 @@ You can block any request to any address and any port, using power of regexes.
 }
 ```
 
+### `SocksV4.Restrictions.Rate.MaxSimultaneousConnections: int`
+
+Specify maximum number of simultaneous connections. If number of simultaneous connections exceeds maximum, other connections will failure until other connection closed.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Restrictions": {
+            "Whitelist": [],
+            "Blacklist": [],
+            "Rate": {
+                "MaxSimultaneousConnections": 100
+            }
+        }
+    }
+}
+```
+
+Specify `-1` for no limit. If value < 0 server will not count and will not check number of connections.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Restrictions": {
+            "Whitelist": [],
+            "Blacklist": [],
+            "Rate": {
+                "MaxSimultaneousConnections": -1
+            }
+        }
+    }
+}
+```
+
+### `SocksV4.Restrictions.Rate.HostReadBuffersPerSecond: int`
+
+Specify maximum number of reads from host per second. Every time server reads data from the host it will increment counter, and when counter exceeds the `HostReadBuffersPerSecond` number it will set counter to `0` and wait for next second.
+
+So, to compute maximum speed use next formula `Tcp.Buffer.HostSize * SocksV4.Restrictions.Rate.HostReadBuffersPerSecond`. For `"Tcp.Buffer.HostSize": 512` and `"Socks.Restrictions.Rate.HostReadBuffersPerSecond": 2048` maximum reads from host will be `1048576` bytes per second, or `1024` kilobytes per second, or `1` megabyte per second.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Restrictions": {
+            "Whitelist": [],
+            "Blacklist": [],
+            "Rate": {
+                "MaxSimultaneousConnections": -1,
+                "HostReadBuffersPerSecond": 2048
+            }
+        }
+    }
+}
+```
+
+Specify `-1` for no limit. If value < 0 server will not limit reads from host.
+
+```json
+{
+    "SocksV4": {
+        "AllowConnect": true,
+        "AllowBind": false,
+        "Restrictions": {
+            "Whitelist": [],
+            "Blacklist": [],
+            "Rate": {
+                "MaxSimultaneousConnections": -1,
+                "HostReadBuffersPerSecond": -1
+            }
+        }
+    }
+}
+```
 
 ### `SocksV4a.AllowConnect: bool`
 
