@@ -981,29 +981,151 @@ Specify password for user.
 
 The same as `SocksV4.Restrictions.Whitelist` but for specific user.
 
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Restrictions": {
+                    "Whitelist": []
+                }
+            }
+        }
+    }
+}
+```
+
 ### `SocksV5.Users.*.Restrictions.Blacklist: []string`
 
 The same as `SocksV4.Restrictions.Blacklist` but for specific user.
+
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Restrictions": {
+                    "Whitelist": [],
+                    "Blacklist": [
+                        "127.0.0.1:*"
+                    ]
+                }
+            }
+        }
+    }
+}
+```
 
 ### `SocksV5.Users.*.Restrictions.Rate.MaxSimultaneousConnections: int`
 
 The same as `SocksV4.Restrictions.Rate.MaxSumultaneousConnections` but for specific user.
 
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Restrictions": {
+                    "Rate": {
+                        "MaxSumultaneousConnections": -1
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 ### `SocksV5.Users.*.Restrictions.Rate.HostReadBuffersPerSecond: int`
 
 The same as `SocksV4.Restrictions.Rate.HostReadBuffersPerSecond` but for specific user.
+
+
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Restrictions": {
+                    "Rate": {
+                        "MaxSumultaneousConnections": -1,
+                        "HostReadBuffersPerSecond": -1
+                    }
+                }
+            }
+        }
+    }
+}
+```
 
 ### `SocksV5.Users.*.Restrictions.Rate.HostWriteBuffersPerSecond: int`
 
 The same as `SocksV4.Restrictions.Rate.HostWriteBuffersPerSecond` but for specific user.
 
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Restrictions": {
+                    "Rate": {
+                        "MaxSumultaneousConnections": -1,
+                        "HostReadBuffersPerSecond": -1,
+                        "HostWriteBuffersPerSecond": -1
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 ### `SocksV5.Users.*.Restrictions.Rate.ClientReadBuffersPerSecond: int`
 
 The same as `SocksV4.Restrictions.Rate.ClientReadBuffersPerSecond` but for specific user.
 
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Restrictions": {
+                    "Rate": {
+                        "MaxSumultaneousConnections": -1,
+                        "HostReadBuffersPerSecond": -1,
+                        "HostWriteBuffersPerSecond": -1,
+                        "ClientReadBuffersPerSecond": -1
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
 ### `SocksV5.Users.*.Restrictions.Rate.ClientWriteBuffersPerSecond: int`
 
 The same as `SocksV4.Restrictions.Rate.ClientWriteBuffersPerSecond` but for specific user.
+
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Restrictions": {
+                    "Rate": {
+                        "MaxSumultaneousConnections": -1,
+                        "HostReadBuffersPerSecond": -1,
+                        "HostWriteBuffersPerSecond": -1,
+                        "ClientReadBuffersPerSecond": -1,
+                        "ClientWriteBuffersPerSecond": -1
+                    }
+                }
+            }
+        }
+    }
+}
+```
 
 ## Test server configuration reference
 
