@@ -1,1 +1,60 @@
-test
+## Getting started
+
+First of all, you need config file because our image not have default config, so if you start image without config it will panic and will not work.
+
+There is `2` ways of getting config:
+- Make your own
+- Use prepared configuration
+
+We recommend check out our prepared configs and choose one that satisfy your needs, if our configs are not satisfy your needs then you can make your own.
+
+If you decided to make your own, read [appropriate](../Configuration) page of our wiki.
+
+## Use docker
+
+Recommended way to use kneesocks is docker. We have both container and docker compose. Official docker image located at [docker-hub](https://hub.docker.com/r/chop1k/kneesocks).
+
+First of all, you need docker installed on your machine. Read official docker installation [guide](https://docs.docker.com/engine/install/) if docker is not installed yes.
+
+### Use docker container
+
+If you want to use docker container, you should have your config.
+
+When you start our docker container you need to:
+- Mount config directory, which located at `/etc/kneesocks`.
+- Expose ports that server will use, it should be port specified in your config. Recommended port is `1080`.
+- (optional) Create individual network
+- (recommended) Mount log directory to separate volume. By default logs directory located at `/var/log/kneesocks`.
+
+First you need to create directory where your configuration file will be located, suppose it will be `/srv/kneesocks/config`.
+
+```sh
+mkdir -p /srv/kneesocks/config && cd /srv/kneesocks
+```
+
+Then you need to paste your config file to the config directory. For example we will use our `all_enabled_no_restrictions.json` file.
+
+```sh
+curl https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/config/config.json >> config/config.json
+```
+
+Now, all preparation are done and we can start our container.
+
+```sh
+docker run -p 1080:1080 -v ./config:/etc/kneesocks/config.json
+```
+
+Voila! It should write logs to the console like below.
+
+```
+2022-02-16 10:25:31 INF Listening for udp packets. address=:1080
+2022-02-16 10:25:31 INF Listening for tcp connection. address=:1080
+```
+
+Now our socks server is ready and you can use it like you want.
+
+### Use docker-compose
+
+If you want to start quick and easy, we recommend using prepared docker-compose files. All prepared docker-compose files with prepared configs located in `configs/kneesocks` directory of repository.
+
+## Build from source
