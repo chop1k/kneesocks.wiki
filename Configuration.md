@@ -925,6 +925,58 @@ Specify `-1` for no deadline. If value < 0 server will not set any deadline for 
 }
 ```
 
+### `SocksV5.Users`
+
+Specify users in form like below.
+
+
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                ...
+            }
+        }
+    }
+}
+```
+
+**NOTE**: Username `anonymous` is reserved. All users that authenticates via `no-authentication` method will be considered as `anonymous`, so all rules and restrictions for `anonymous` user will be satisfied.
+
+
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                ...
+            },
+            "anonymous": {
+                ...
+            }
+        }
+    }
+}
+```
+
+### `SocksV5.Users.*.Password: string`
+
+Specify password for user.
+
+
+```json
+{
+    "SocksV5": {
+        "Users": {
+            "username": {
+                "Password": "password"
+            }
+        }
+    }
+}
+```
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
