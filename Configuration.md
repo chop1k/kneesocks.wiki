@@ -1252,6 +1252,78 @@ The same as `Log.Tcp.File`, but for udp.
 
 The same as `Log.Tcp.File.Path`, but for udp.
 
+### `Log.SocksV4`
+
+The same as `Log.Tcp`, but for socks v4.
+
+### `Log.SocksV4.Level: int`
+
+The same as `Log.Tcp.Level`, but for socks v4.
+
+### `Log.SocksV4.Console`
+
+The same as `Log.Tcp.Console`, but for socks v4.
+
+### `Log.SocksV4.Console.TimeFormat: string`
+
+The same as `Log.Tcp.Console.TimeFormat`, but for socks v4.
+
+### `Log.SocksV4.File`
+
+The same as `Log.Tcp.File`, but for socks v4.
+
+### `Log.SocksV4.File.Path: string`
+
+The same as `Log.Tcp.File.Path`, but for socks v4.
+
+### `Log.SocksV4a`
+
+The same as `Log.Tcp`, but for socks v4a.
+
+### `Log.SocksV4a.Level: int`
+
+The same as `Log.Tcp.Level`, but for socks v4a.
+
+### `Log.SocksV4a.Console`
+
+The same as `Log.Tcp.Console`, but for socks v4a.
+
+### `Log.SocksV4a.Console.TimeFormat: string`
+
+The same as `Log.Tcp.Console.TimeFormat`, but for socks v4a.
+
+### `Log.SocksV4a.File`
+
+The same as `Log.Tcp.File`, but for socks v4a.
+
+### `Log.SocksV4a.File.Path: string`
+
+The same as `Log.Tcp.File.Path`, but for socks v4a.
+
+### `Log.SocksV5`
+
+The same as `Log.Tcp`, but for socks v5.
+
+### `Log.SocksV5.Level: int`
+
+The same as `Log.Tcp.Level`, but for socks v5.
+
+### `Log.SocksV5.Console`
+
+The same as `Log.Tcp.Console`, but for socks v5.
+
+### `Log.SocksV5.Console.TimeFormat: string`
+
+The same as `Log.Tcp.Console.TimeFormat`, but for socks v5.
+
+### `Log.SocksV5.File`
+
+The same as `Log.Tcp.File`, but for socks v5.
+
+### `Log.SocksV5.File.Path: string`
+
+The same as `Log.Tcp.File.Path`, but for socks v5.
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
