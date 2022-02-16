@@ -1131,7 +1131,7 @@ The same as `SocksV4.Restrictions.Rate.ClientWriteBuffersPerSecond` but for spec
 
 If you don't want to log tcp, just specify `null`.
 
-``json
+```json
 {
     "Log": {
         "Tcp": null
@@ -1143,7 +1143,7 @@ If you don't want to log tcp, just specify `null`.
 
 Level of logs that will be logged.
 
-According to rs/zerolog:
+According to `rs/zerolog`:
 - `panic` - `5`
 - `fatal` - `4`
 - `error` - `3`
