@@ -1127,6 +1127,107 @@ The same as `SocksV4.Restrictions.Rate.ClientWriteBuffersPerSecond` but for spec
 }
 ```
 
+### `Log.Tcp`
+
+If you don't want to log tcp, just specify `null`.
+
+``json
+{
+    "Log": {
+        "Tcp": null
+    }
+}
+```
+
+### `Log.Tcp.Level: int`
+
+Level of logs that will be logged.
+
+According to rs/zerolog:
+- `panic` - `5`
+- `fatal` - `4`
+- `error` - `3`
+- `warn` - `2`
+- `info` - `1`
+- `debug` - `0`
+- `trace` - `-1`
+
+We recommend set this value to `1`.
+
+```json
+{
+    "Log": {
+        "Tcp": {
+            "Level": 1
+        }
+    }
+}
+```
+
+### `Log.Tcp.Console`
+
+If you want to turn off console logging, just specify `null`.
+
+```json
+{
+    "Log": {
+        "Tcp": {
+            "Console": null
+        }
+    }
+}
+```
+
+### `Log.Tcp.Console.TimeFormat: string`
+
+Format for formatting time. We recommend to set it to `2006-01-02 15:04:05`.
+
+**NOTE**: This is golang format, not default format, so see golang documentation for more information.
+
+```json
+{
+    "Log": {
+        "Tcp": {
+            "Console": {
+                "TimeFormat": "2006-01-02 15:04:05"
+            }
+        }
+    }
+}
+```
+
+### `Log.Tcp.File`
+
+If you want to turn off logging to file, just specify `null`.
+
+```json
+{
+    "Log": {
+        "Tcp": {
+            "File": null
+        }
+    }
+}
+```
+
+### `Log.Tcp.File.Path: string`
+
+Specify path to file which will be used for logs. If file not exists server will create a new one. If file exists it will append new logs to end of file.
+
+**NOTE**: Default log directory for unix systems `/var/log/kneesocks`. We recommend use this directory.
+
+```json
+{
+    "Log": {
+        "Tcp": {
+            "File": {
+                "Path": "/var/log/kneesocks/tcp.log"
+            }
+        }
+    }
+}
+```
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
