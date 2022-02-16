@@ -1324,6 +1324,181 @@ The same as `Log.Tcp.File`, but for socks v5.
 
 The same as `Log.Tcp.File.Path`, but for socks v5.
 
+## Example of config file
+
+Below example of end config file.
+
+**NOTE**: This example turn on all functionalities and have no limitations.
+
+```json
+{
+  "Tcp": {
+    "Bind": {
+      "Address": "",
+      "Port": 1080
+    },
+    "Buffer": {
+      "ClientSize": 512,
+      "HostSize": 512
+    },
+    "Deadline": {
+      "Welcome": 2,
+      "Exchange": 15
+    }
+  },
+  "Udp": {
+    "Bind": {
+      "Address": "",
+      "Port": 1080
+    },
+    "Buffer": {
+      "PacketSize": 65535
+    },
+    "Deadline": {
+      "Read": 30
+    }
+  },
+  "SocksV4": {
+    "AllowConnect": true,
+    "AllowBind": true,
+    "Deadline": {
+      "Response": -1,
+      "Connect": -1,
+      "Bind": -1
+    },
+    "Restrictions": {
+      "Blacklist": [],
+      "Whitelist": [],
+      "Rate": {
+        "MaxSimultaneousConnections": -1,
+        "HostReadBuffersPerSecond": -1,
+        "HostWriteBuffersPerSecond": -1,
+        "ClientReadBuffersPerSecond": -1,
+        "ClientWriteBuffersPerSecond": -1
+      }
+    }
+  },
+  "SocksV4a": {
+    "AllowConnect": true,
+    "AllowBind": true,
+    "Deadline": {
+      "Response": -1,
+      "Connect": -1,
+      "Bind": -1
+    },
+    "Restrictions": {
+      "Blacklist": [],
+      "Whitelist": [],
+      "Rate": {
+        "MaxSimultaneousConnections": -1,
+        "HostReadBuffersPerSecond": -1,
+        "HostWriteBuffersPerSecond": -1,
+        "ClientReadBuffersPerSecond": -1,
+        "ClientWriteBuffersPerSecond": -1
+      }
+    }
+  },
+  "SocksV5": {
+    "AllowConnect": true,
+    "AllowBind": true,
+    "AllowUdpAssociation": true,
+    "AllowIPv4": true,
+    "AllowIPv6": true,
+    "AllowDomain": true,
+    "AuthenticationMethodsAllowed": [
+      "no-authentication",
+      "name/password"
+    ],
+    "Deadline": {
+      "Selection": -1,
+      "Password": -1,
+      "PasswordResponse": -1,
+      "Request": -1,
+      "Response": -1,
+      "Connect": -1,
+      "Bind": -1
+    },
+    "Users": {
+      "admin": {
+        "Password": "admin",
+        "Restrictions": {
+          "Blacklist": [],
+          "Whitelist": [],
+          "Rate": {
+            "MaxSimultaneousConnections": -1,
+            "HostReadBuffersPerSecond": -1,
+            "HostWriteBuffersPerSecond": -1,
+            "ClientReadBuffersPerSecond": -1,
+            "ClientWriteBuffersPerSecond": -1
+          }
+        }
+      },
+      "anonymous": {
+        "Password": "",
+        "Restrictions": {
+          "Blacklist": [],
+          "Whitelist": [],
+          "Rate": {
+            "MaxSimultaneousConnections": -1,
+            "HostReadBuffersPerSecond": -1,
+            "HostWriteBuffersPerSecond": -1,
+            "ClientReadBuffersPerSecond": -1,
+            "ClientWriteBuffersPerSecond": -1
+          }
+        }
+      }
+    }
+  },
+  "Log": {
+    "Tcp": {
+      "Level": 1,
+      "Console": {
+        "TimeFormat": "2006-01-02 15:04:05"
+      },
+      "File": {
+        "Path": "/var/log/kneesocks/tcp.log"
+      }
+    },
+    "Udp": {
+      "Level": 1,
+      "Console": {
+        "TimeFormat": "2006-01-02 15:04:05"
+      },
+      "File": {
+        "Path": "/var/log/kneesocks/udp.log"
+      }
+    },
+    "SocksV4": {
+      "Level": 1,
+      "Console": {
+        "TimeFormat": "2006-01-02 15:04:05"
+      },
+      "File": {
+        "Path": "/var/log/kneesocks/v4.log"
+      }
+    },
+    "SocksV4a": {
+      "Level": 1,
+      "Console": {
+        "TimeFormat": "2006-01-02 15:04:05"
+      },
+      "File": {
+        "Path": "/var/log/kneesocks/v4a.log"
+      }
+    },
+    "SocksV5": {
+      "Level": 1,
+      "Console": {
+        "TimeFormat": "2006-01-02 15:04:05"
+      },
+      "File": {
+        "Path": "/var/log/kneesocks/v5.log"
+      }
+    }
+  }
+}
+```
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
