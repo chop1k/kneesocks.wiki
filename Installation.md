@@ -8,7 +8,7 @@ There is `2` ways of getting config:
 
 We recommend check out our prepared configs and choose one that satisfy your needs, if our configs are not satisfy your needs then you can make your own.
 
-If you decided to make your own, read [appropriate](../Configuration) page of our wiki.
+If you decided to make your own, read [appropriate](Configuration) page of our wiki.
 
 ## Use docker
 
