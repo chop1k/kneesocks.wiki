@@ -8,6 +8,8 @@ There is `2` ways of getting config:
 
 We recommend check out our prepared configs and choose one that satisfy your needs, if our configs are not satisfy your needs then you can make your own.
 
+All prepared docker-compose files with prepared configs located in `configs/kneesocks` directory of repository.
+
 If you decided to make your own, read [appropriate](Configuration) page of our wiki.
 
 ## Use docker
@@ -56,5 +58,36 @@ Now our socks server is ready and you can use it like you want.
 ### Use docker-compose
 
 If you want to start quick and easy, we recommend using prepared docker-compose files. All prepared docker-compose files with prepared configs located in `configs/kneesocks` directory of repository.
+
+Suppose that we choose our `all_enabled_no_restrictions` configuration. First we need to choose directory where we will download our files, suppose that it will be `/srv/kneesocks`.
+
+```sh
+mkdir -p /srv/kneesocks/config && cd /srv/kneesocks
+```
+
+Now we need to download docker-compose file.
+
+```sh
+curl https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/docker-compose.yml >> docker-compose.yml
+```
+
+Next we need to download our config file.
+
+```sh
+curl https://raw.githubusercontent.com/chop1k/kneesocks/master/configs/kneesocks/all_enabled_no_restrictions/config/config.json >> config/config.json
+```
+
+Now we need to start our docker container using docker compose.
+
+```sh
+docker-compose up -d
+```
+
+Voila! Now check logs of the container, there should be logs like below.
+
+```
+2022-02-16 10:25:31 INF Listening for udp packets. address=:1080
+2022-02-16 10:25:31 INF Listening for tcp connection. address=:1080
+```
 
 ## Build from source
