@@ -91,3 +91,21 @@ Voila! Now check logs of the container, there should be logs like below.
 ```
 
 ## Build from source
+
+For some reasons, docker may not satisfy your needs, then you can build executable file from sources and use it like you want.
+
+First you need to choose directory where you will clone the sources. Suppose that it will be `/tmp`.
+
+```sh
+git clone https://github.com/chop1k/kneesocks && cd kneesocks
+```
+
+Then you need to build executable from sources, golang will automatically download all dependencies.
+
+```sh
+go build -i -o kneesocks cmd/kneesocks/main.go
+```
+
+Voila! Now check directory, it should contain executable called `kneesocks`. Now you can use this executable as you want.
+
+**NOTE**: Default config file location is `/etc/kneesocks/config.json`, but you can override it by setting `config_path` environment variable.
