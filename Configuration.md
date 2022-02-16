@@ -1228,6 +1228,30 @@ Specify path to file which will be used for logs. If file not exists server will
 }
 ```
 
+### `Log.Udp`
+
+The same as `Log.Tcp`, but for udp.
+
+### `Log.Udp.Level: int`
+
+The same as `Log.Tcp.Level`, but for udp.
+
+### `Log.Udp.Console`
+
+The same as `Log.Tcp.Console`, but for udp.
+
+### `Log.Udp.Console.TimeFormat: string`
+
+The same as `Log.Tcp.Console.TimeFormat`, but for udp.
+
+### `Log.Udp.File`
+
+The same as `Log.Tcp.File`, but for udp.
+
+### `Log.Udp.File.Path: string`
+
+The same as `Log.Tcp.File.Path`, but for udp.
+
 ## Test server configuration reference
 
 ## E2e tests configuration reference
