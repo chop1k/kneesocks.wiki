@@ -247,6 +247,16 @@ Specify time in seconds which server will wait for response by the host. When ti
 }
 ```
 
+### `SocksV4`
+
+If you want to turn off socks version 4 just specify `null` and server will not handle socks v4 connections.
+
+```json
+{
+    "SocksV4": null
+}
+```
+
 ### `SocksV4.AllowConnect: bool`
 
 Allow `connect` command of the socks protocol. In `connect` command server should relay tcp connection from client to host.
@@ -470,9 +480,13 @@ Specify `-1` for no limit. If value < 0 server will not count and will not check
 
 ### `SocksV4.Restrictions.Rate.HostReadBuffersPerSecond: int`
 
+If you want to limit download speed, use this option.
+
 Specify maximum number of reads from host per second. Every time server reads data from the host it will increment counter, and when counter exceeds the `HostReadBuffersPerSecond` number it will set counter to `0` and wait for next second.
 
 So, to compute maximum speed use next formula `Tcp.Buffer.HostSize * SocksV4.Restrictions.Rate.HostReadBuffersPerSecond`. For `"Tcp.Buffer.HostSize": 512` and `"Socks.Restrictions.Rate.HostReadBuffersPerSecond": 2048` maximum reads from host will be `1048576` bytes per second, or `1024` kilobytes per second, or `1` megabyte per second.
+
+**NOTE**: Other rate limits will also affect final limit.
 
 ```json
 {
@@ -491,7 +505,7 @@ So, to compute maximum speed use next formula `Tcp.Buffer.HostSize * SocksV4.Res
 }
 ```
 
-Specify `-1` for no limit. If value < 0 server will not limit reads from host.
+Specify `-1` for no limit. If value < 0 server will not count reads from host and thus will not limit.
 
 ```json
 {
@@ -510,25 +524,73 @@ Specify `-1` for no limit. If value < 0 server will not limit reads from host.
 }
 ```
 
+### `SocksV4.Restrictions.Rate.HostWriteBuffersPerSecond: int`
+
+The same as `SocksV4.Restrictions.Rate.HostReadBuffersPerSecond` but for write from host.
+
+### `SocksV4.Restrictions.Rate.ClientReadBuffersPerSecond: int`
+
+If you want to limit upload speed, use this option.
+
+The same as `SocksV4.Restrictions.Rate.HostReadBuffersPerSecond` but for client.
+
+### `SocksV4a`
+
+If you want to turn off socks version 4a just specify `null` and server will not handle socks v4a connections.
+
+```json
+{
+    "SocksV4a": null
+}
+```
+
 ### `SocksV4a.AllowConnect: bool`
 
-The same as `SocksV4.AllowConnect`.
+The same as `SocksV4.AllowConnect` but for socks v4a.
 
 ### `SocksV4a.AllowBind: bool`
 
-The same as `SocksV4.AllowBind`.
+The same as `SocksV4.AllowBind` but for socks v4a.
 
 ### `SocksV4a.Deadline.Response: int`
 
-The same as `SocksV4.Deadline.Response`.
+The same as `SocksV4.Deadline.Response` but for socks v4a.
 
 ### `SocksV4a.Deadline.Connect: int`
 
-The same as `SocksV4.Deadline.Connect`.
+The same as `SocksV4.Deadline.Connect` but for socks v4a.
 
 ### `SocksV4a.Deadline.Bind: int`
 
-The same as `SocksV4.Deadline.Bind`.
+The same as `SocksV4.Deadline.Bind` but for socks v4a.
+
+### `SocksV4a.Restrictions.Whitelist: []string`
+
+The same as `SocksV4.Restrictions.Whitelist` but for socks v4a.
+
+### `SocksV4a.Restrictions.Blacklist: []string`
+
+The same as `SocksV4.Restrictions.Blacklist` but for socks v4a.
+
+### `SocksV4a.Restrictions.Rate.MaxSimultaneousConnections: int`
+
+The same as `SocksV4.Restrictions.Rate.MaxSimultaneousConnections` but for socks v4a.
+
+### `SocksV4a.Restrictions.Rate.HostReadBuffersPerSecond: int`
+
+The same as `SocksV4.Restrictions.Rate.HostReadBuffersPerSecond` but for socks v4a.
+
+### `SocksV4a.Restrictions.Rate.HostWriteBuffersPerSecond: int`
+
+The same as `SocksV4.Restrictions.Rate.HostWriteBuffersPerSecond` but for socks v4a.
+
+### `SocksV4a.Restrictions.Rate.ClientReadBuffersPerSecond: int`
+
+The same as `SocksV4.Restrictions.Rate.ClientReadBuffersPerSecond` but for socks v4a.
+
+### `SocksV4a.Restrictions.Rate.ClientWriteBuffersPerSecond: int`
+
+The same as `SocksV4.Restrictions.Rate.ClientWriteBuffersPerSecond` but for socks v4a.
 
 ## Test server configuration reference
 
