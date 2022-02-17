@@ -1693,7 +1693,7 @@ Specify path to log file.
 
 ### Example
 
-Below is default configuration, we recommend use it.
+Below is default configuration, we recommend to use it.
 
 ```json
 {
