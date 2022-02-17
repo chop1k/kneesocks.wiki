@@ -37,7 +37,7 @@ E2e test stand compares actual responses from server with expected responses, al
 
 First you need test server binary, if not have one you need to build it yourself.
 
-You also need the config, you can make your own or use default config that we using during local testing. For more information read the wiki.
+You also need the config, you can make your own or use default config that we using during local testing. For more information read appropriate section of the [wiki](Configuration).
 
 **NOTE**: By default config for test server located at `/etc/kneesocks/test-server-config.json`, but you can override it using config_path environment variable.
 
@@ -53,9 +53,10 @@ And then you need to start the server.
 
 ```sh
 ./test_server
-...
+```
 
 It will print something like this.
+
 ```
 2022-02-17 11:07:57 INF Udp server listening. address=:9999
 2022-02-17 11:07:57 INF Connect tcp server listening.  address=:9999
