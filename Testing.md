@@ -21,6 +21,8 @@ There are `3` types of picture, all with different size:
 - `2` - Picture with middle size `94.5KB` for testing middle data transfers.
 - `3` - Picture with small size `14KB` for testing small data transfers.
 
+All pictures by default located in `/tmp` directory. If test succeeds picture will be deleted, if test fails picture will not be deleted.
+
 After transferring the picture stand compares hash of actual picture and transferred picture.
 
 - E2e tests stand.
@@ -29,7 +31,36 @@ E2e test stand compares actual responses from server with expected responses, al
 
 **NOTE**: We not using docker during tests, so you will need to build binaries yourself.
 
+## How to start kneesocks server?
+
 ## How to start the test server?
+
+First you need test server binary, if not have one you need to build it yourself.
+
+You also need the config, you can make your own or use default config that we using during local testing. For more information read the wiki.
+
+**NOTE**: By default config for test server located at `/etc/kneesocks/test-server-config.json`, but you can override it using config_path environment variable.
+
+```sh
+git clone https://github.com/chop1k/kneesocks && cd kneesocks
+```
+
+```sh
+go build -i -o test_server cmd/test_server/main.go
+```
+
+And then you need to start the server.
+
+```sh
+./test_server
+...
+
+It will print something like this.
+```
+2022-02-17 11:07:57 INF Udp server listening. address=:9999
+2022-02-17 11:07:57 INF Connect tcp server listening.  address=:9999
+2022-02-17 11:07:57 INF Bind tcp server listening.  address=:9000
+```
 
 ## How to execute e2e tests?
 
