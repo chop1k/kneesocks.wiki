@@ -106,15 +106,15 @@ go test -c -o /tmp/password.test socks/pkg/auth/password && /tmp/password.test
 ```
 
 ```sh
-go test -c -o /tmp/v4.test socks/pkg/v4 && /tmp/v4.test
+go test -c -o /tmp/v4.test socks/pkg/protocol/v4 && /tmp/v4.test
 ```
 
 ```sh
-go test -c -o /tmp/v4a.test socks/pkg/v4a && /tmp/v4a.test
+go test -c -o /tmp/v4a.test socks/pkg/protocol/v4a && /tmp/v4a.test
 ```
 
 ```sh
-go test -c -o /tmp/v5.test socks/pkg/v5 && /tmp/v5.test
+go test -c -o /tmp/v5.test socks/pkg/protocol/v5 && /tmp/v5.test
 ```
 
 Start managers tests. Managers is objects that contains global map, like map with address associations for `udp` and `bind` commands.
