@@ -33,6 +33,20 @@ E2e test stand compares actual responses from server with expected responses, al
 
 ## How to start kneesocks server?
 
+First you need to choose directory where you will clone the sources. Suppose that it will be `/tmp`.
+
+```sh
+cd /tmp && git clone https://github.com/chop1k/kneesocks && cd kneesocks
+```
+
+Then you need to build executable from sources, golang will automatically download all dependencies.
+
+```sh
+go build -i -o kneesocks cmd/kneesocks/main.go
+```
+
+We recommend use our testing [config](https://github.com/chop1k/kneesocks/blob/master/test/_configs/correct/test.json) during testing.
+
 ## How to start the test server?
 
 First you need test server binary, if not have one you need to build it yourself.
