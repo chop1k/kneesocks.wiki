@@ -21,7 +21,7 @@ There are `3` types of picture, all with different size:
 - `2` - Picture with middle size `94.5KB` for testing middle data transfers.
 - `3` - Picture with small size `14KB` for testing small data transfers.
 
-All pictures by default located in `/tmp` directory. If test succeeds picture will be deleted, if test fails picture will not be deleted.
+All pictures by default downloads to `/tmp` directory. If test succeeds picture will be deleted, if test fails picture will not be deleted.
 
 After transferring the picture stand compares hash of actual picture and transferred picture.
 
