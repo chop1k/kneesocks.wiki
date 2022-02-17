@@ -1503,4 +1503,190 @@ Below example of end config file.
 
 ## Test server configuration reference
 
+### `Socks.IPv4: string`
+
+Specify ipv4 address of socks server. It will be used during `bind` command tests.
+
+```json
+{
+    "Socks": {
+        "IPv4": "127.0.0.1"
+    }
+}
+```
+
+### `Socks.IPv6: string`
+
+Specify ipv6 address of socks server. It will be used during `bind` command tests.
+
+```json
+{
+    "Socks": {
+        "IPv4": "127.0.0.1",
+        "IPv6": "[::1]"
+    }
+}
+```
+
+### `Socks.Port: uint16`
+
+Specify port of socks server. It will be used during `bind` command tests.
+
+
+```json
+{
+    "Socks": {
+        "IPv4": "127.0.0.1",
+        "IPv6": "[::1]",
+        "Port": 1080
+    }
+}
+```
+
+### `Tcp.BindAddress: string`
+
+Specify address at which tcp server will listen. To listen for both ipv4 and ipv6 tcp connections specify empty string like below.
+
+```json
+{
+    "Tcp": {
+        "BindAddress": ""
+    }
+}
+```
+
+### `Tcp.BindPort: uint16`
+
+Specify port at which bind tcp server will listen. Must be different from `Tcp.ConnectPort`
+
+
+```json
+{
+    "Tcp": {
+        "BindAddress": "",
+        "BindPort": 9000
+    }
+}
+```
+
+### `Tcp.ConnectPort: uint16`
+
+Specify port at which connect tcp server will listen. Must be different from `Tcp.BindPort`
+
+```json
+{
+    "Tcp": {
+        "BindAddress": "",
+        "BindPort": 9000,
+        "ConnectPort": 9999
+    }
+}
+```
+
+### `Udp.BindAddress: string`
+
+Specify address at which udp server will listen. To listen for both ipv4 and ipv6 udp packets specify empty string like below.
+
+```json
+{
+    "Udp": {
+        "BindAddress": ""
+    }
+}
+```
+
+### `Udp.BindPort: uint16`
+
+Specify port at which udp server will listen.
+
+```json
+{
+    "Udp": {
+        "BindAddress": "",
+        "BindPort": 9999
+    }
+}
+```
+
+### `Picture.BigPicturePath: string`
+
+Specify path to the big picture. We recommend to use `./configs/test_server/images/1.gif`.
+
+```json
+{
+    "Picture": {
+        "BigPicturePath": "./configs/test_server/images/1.gif"
+    }
+}
+```
+
+### `Picture.MiddlePicturePath: string`
+
+Specify path to the middle picture. We recommend to use `./configs/test_server/images/2.jpg`.
+
+```json
+{
+    "Picture": {
+        "BigPicturePath": "./configs/test_server/images/1.gif",
+        "MiddlePicturePath": "./configs/test_server/images/2.jpg"
+    }
+}
+```
+
+
+### `Picture.SmallPicturePath: string`
+
+Specify path to the small picture. We recommend to use `./configs/test_server/images/3.jpg`.
+
+```json
+{
+    "Picture": {
+        "BigPicturePath": "./configs/test_server/images/1.gif",
+        "MiddlePicturePath": "./configs/test_server/images/2.jpg",
+        "SmallPicturePath": "./configs/test_server/images/3.jpg"
+    }
+}
+```
+
+### `Log.Path: string`
+
+Specify path to log file.
+
+```json
+{
+    "Log": {
+        "Path": "/tmp/test-server.log"
+    }
+}
+```
+
+### Example
+```json
+{
+  "Socks": {
+    "IPv4": "127.0.0.1",
+    "IPv6": "::1",
+    "Port": 1080,
+    "Zone": ""
+  },
+  "Tcp": {
+    "BindAddress": "",
+    "BindPort": 9000,
+    "ConnectPort": 9999
+  },
+  "Udp": {
+    "BindAddress": "",
+    "BindPort": 9999
+  },
+  "Picture": {
+    "BigPicturePath": "./configs/test_server/images/1.gif",
+    "MiddlePicturePath": "./configs/test_server/images/2.jpg",
+    "SmallPicturePath": "./configs/test_server/images/3.jpg"
+  },
+  "Log": {
+    "Path": "/tmp/test-server.log"
+  }
+}
+```
+
 ## E2e tests configuration reference
