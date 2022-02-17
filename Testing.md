@@ -79,4 +79,46 @@ It will print something like this.
 
 ## How to execute e2e tests?
 
+Before you execute tests, you will need config. You can use [default](https://github.com/chop1k/kneesocks/blob/master/configs/e2e/config/e2e.json) config or make your own. Read appropriate section of wiki, if you want to make your own.
+
+Clone the repository.
+
+```sh
+git clone https://github.com/chop1k/kneesocks && cd kneesocks
+```
+
+Execute tests.
+
+```sh
+go test -c -o e2e.test socks/test/e2e
+```
+
+Make sure that you started socks server and test server. Make sure that config is correct, all addresses and ports are valid.
+
 ## How to execute unit tests?
+
+Our unit tests tests only code that rarely changes or code that very primitive and not complex.
+
+Start protocol tests. Protocol tests tests protocol chunks like `request` chunk, `selection` chunk, `password` chunk, it tests chunk builders, chunk parsers, etc.
+
+```sh
+go test -c -o /tmp/password.test socks/pkg/auth/password && /tmp/password.test
+```
+
+```sh
+go test -c -o /tmp/v4.test socks/pkg/v4 && /tmp/v4.test
+```
+
+```sh
+go test -c -o /tmp/v4a.test socks/pkg/v4a && /tmp/v4a.test
+```
+
+```sh
+go test -c -o /tmp/v5.test socks/pkg/v5 && /tmp/v5.test
+```
+
+Start managers tests. Managers is objects that contains global map, like map with address associations for `udp` and `bind` commands.
+
+```sh
+go test -c -o /tmp/managers.test socks/internal/kneesocks/managers && /tmp/managers.test
+```
