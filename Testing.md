@@ -102,7 +102,7 @@ Our unit tests tests only code that rarely changes or code that very primitive a
 Start protocol tests. Protocol tests tests protocol chunks like `request` chunk, `selection` chunk, `password` chunk, it tests chunk builders, chunk parsers, etc.
 
 ```sh
-go test -c -o /tmp/password.test socks/pkg/auth/password && /tmp/password.test
+go test -c -o /tmp/password.test socks/pkg/protocol/auth/password && /tmp/password.test
 ```
 
 ```sh
