@@ -79,7 +79,7 @@ It will print something like this.
 
 ## How to execute e2e tests?
 
-Before you execute tests, you will need config. You can use [default](https://github.com/chop1k/kneesocks/blob/master/configs/e2e/config/e2e.json) config or make your own. Read appropriate section of wiki, if you want to make your own.
+Before you execute tests, you will need config. You should use [default](https://github.com/chop1k/kneesocks/blob/master/configs/e2e/config/e2e.json). You can read config reference if you need more info about config.
 
 Clone the repository.
 
